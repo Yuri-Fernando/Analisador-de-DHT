@@ -1,13 +1,429 @@
 # Analisador-de-DHT
 
-Projeto de Smart Meter desenvolvido usando esp32 e compoenentes para analisar QEE em instalações elétricas residenciais.
-Foco em analise de conteudo harmonico e DHT, usando técnicas de processamento digital de sinais, MAF, Fourier e outras.
-Foi utilizado softwares como Arduino, PSIM, Excel com data streammer.
-O circuito foi estrategicamente montado avaliando e tratando sinais da rede eletrica com circuito condicionador usando a base de testes arduino.
-O Circuito final ( é aplicado no esp32, utilizando o circuito condicionador e sensores como PZEM-04T.
+### Smart Meter · Qualidade de Energia Elétrica · DHT · ESP32 · DSP · IoT
 
-O Codigo final(codigo completo) do circuito apresenta travamento de analogread pra garantir exatidão da coleta de dados, aviso de limpeza de memoria, entre outras melhorias.
+## Status
 
+🔵 **Pesquisa / P&D — Projeto experimental de pesquisa aplicada em Qualidade de Energia Elétrica**
 
-Considerações para projetos futuros:
-- Aplicar Prodist mod 5 para padronizar a coleta de dados a serem aplicadas segundo o regimento do Prodist mod 8 e as normas IEC.
+Projeto de **Pesquisa e Desenvolvimento (P&D)** voltado ao monitoramento e análise da **Qualidade de Energia Elétrica (QEE)** em instalações elétricas residenciais.
+
+A solução consiste em um **Smart Meter baseado em ESP32**, sensores de medição e circuito condicionador de sinais, com foco principal na análise de **conteúdo harmônico e Distorção Harmônica Total (DHT)**.
+
+O projeto integra **eletrônica embarcada, aquisição de sinais, Processamento Digital de Sinais, IoT e análise de dados**, servindo como base experimental para estudos de qualidade de energia em instalações de baixa tensão.
+
+---
+
+# Sobre o Projeto
+
+O sistema foi desenvolvido para realizar a aquisição de grandezas elétricas e possibilitar a análise do conteúdo harmônico presente nos sinais da rede.
+
+O fluxo conceitual é:
+
+```text
+Rede Elétrica
+      ↓
+Sensores / Medição
+      ↓
+Circuito Condicionador
+      ↓
+ESP32
+      ↓
+Aquisição de Sinais
+      ↓
+Processamento Digital de Sinais
+      ↓
+Fourier / MAF / Análise Harmônica
+      ↓
+DHT / Indicadores de QEE
+      ↓
+Armazenamento / Visualização
+```
+
+O projeto utiliza uma abordagem experimental para avaliar a qualidade dos sinais adquiridos e desenvolver uma solução de monitoramento aplicável a instalações residenciais.
+
+---
+
+# Objetivo
+
+O projeto tem como objetivos:
+
+- Desenvolver um Smart Meter baseado em ESP32;
+- Monitorar parâmetros relacionados à Qualidade de Energia Elétrica;
+- Analisar conteúdo harmônico dos sinais;
+- Calcular e avaliar Distorção Harmônica Total;
+- Desenvolver técnicas de aquisição e condicionamento de sinais;
+- Aplicar Processamento Digital de Sinais;
+- Avaliar estratégias de filtragem e processamento;
+- Criar uma base experimental para futuras pesquisas em QEE.
+
+---
+
+# Pesquisa e Desenvolvimento
+
+Este projeto faz parte de uma linha de **pesquisa aplicada em Qualidade de Energia Elétrica**, explorando a utilização de sistemas embarcados e técnicas de processamento digital para monitoramento de sinais elétricos.
+
+A pesquisa concentra-se especialmente em:
+
+```text
+Aquisição
+   ↓
+Condicionamento
+   ↓
+Processamento
+   ↓
+Extração de Características
+   ↓
+Análise Harmônica
+   ↓
+Indicadores de QEE
+```
+
+A arquitetura atual representa uma base experimental que pode ser expandida para metodologias de medição e análise mais completas.
+
+---
+
+# Aquisição e Condicionamento de Sinais
+
+O circuito foi desenvolvido considerando a necessidade de adequar os sinais provenientes da rede elétrica antes da aquisição pelo microcontrolador.
+
+Foi utilizado um **circuito condicionador de sinais** como etapa intermediária entre a rede e o sistema de aquisição.
+
+```text
+Rede Elétrica
+      ↓
+Sensor
+      ↓
+Circuito Condicionador
+      ↓
+ADC / Aquisição
+      ↓
+ESP32
+```
+
+Essa etapa é importante para preparar os sinais para processamento e análise digital.
+
+---
+
+# Hardware
+
+O projeto utiliza:
+
+- **ESP32**;
+- Sensores de medição;
+- **PZEM-004T / PZEM-04T**;
+- Circuito condicionador de sinais;
+- Sistema de aquisição baseado em microcontrolador.
+
+O circuito foi inicialmente avaliado e desenvolvido em ambiente de testes antes da implementação da configuração final com ESP32.
+
+---
+
+# Processamento Digital de Sinais
+
+O projeto utiliza técnicas de DSP para processamento dos sinais adquiridos.
+
+### Técnicas exploradas
+
+- Média Móvel (MAF);
+- Transformada de Fourier;
+- Análise espectral;
+- Filtragem e tratamento de sinais;
+- Extração de conteúdo harmônico;
+- Processamento digital para análise de QEE.
+
+Fluxo:
+
+```text
+Sinal Adquirido
+      ↓
+Pré-processamento
+      ↓
+MAF / Filtragem
+      ↓
+Transformada de Fourier
+      ↓
+Espectro
+      ↓
+Componentes Harmônicas
+      ↓
+DHT
+```
+
+---
+
+# Análise de Conteúdo Harmônico
+
+A análise busca identificar a presença e a contribuição das componentes harmônicas presentes nos sinais elétricos.
+
+O processamento permite explorar:
+
+- Frequência fundamental;
+- Componentes harmônicas;
+- Amplitudes;
+- Conteúdo espectral;
+- Distorção Harmônica Total.
+
+A análise do espectro é realizada a partir das informações adquiridas pelo sistema embarcado.
+
+---
+
+# Distorção Harmônica Total
+
+A DHT é um dos principais indicadores analisados pelo projeto.
+
+O objetivo é utilizar o conteúdo espectral obtido pela aquisição para avaliar a distorção presente no sinal elétrico.
+
+```text
+Sinal da Rede
+      ↓
+Aquisição
+      ↓
+FFT
+      ↓
+Harmônicas
+      ↓
+THD / DHT
+```
+
+A DHT é utilizada como indicador dentro da análise experimental de Qualidade de Energia Elétrica.
+
+---
+
+# Software e Ferramentas
+
+| Categoria | Tecnologia |
+|---|---|
+| Microcontrolador | **ESP32** |
+| Sensores | **PZEM-004T / PZEM-04T** |
+| Desenvolvimento embarcado | **Arduino** |
+| Simulação / análise | **PSIM** |
+| Processamento | **Fourier / MAF / DSP** |
+| Visualização / dados | **Excel + Data Streamer** |
+| Programação | C / C++ embarcado |
+
+---
+
+# Desenvolvimento do Sistema
+
+O desenvolvimento foi realizado em etapas.
+
+## 1. Base de Testes
+
+Inicialmente foi construída uma base de testes para avaliar:
+
+- Aquisição;
+- Condicionamento;
+- Comportamento dos sinais;
+- Processamento.
+
+## 2. Circuito Condicionador
+
+Foi desenvolvido um circuito para tratar os sinais provenientes da rede elétrica antes da aquisição.
+
+## 3. Implementação com ESP32
+
+A configuração final utiliza o ESP32 associado ao circuito condicionador e aos sensores de medição.
+
+## 4. Processamento
+
+Os dados adquiridos são tratados e analisados por técnicas de processamento digital.
+
+---
+
+# Código Embarcado
+
+O código final do sistema possui mecanismos adicionais voltados à estabilidade da aquisição e operação do microcontrolador.
+
+Entre os recursos implementados estão:
+
+- Controle do processo de aquisição com `analogRead`;
+- Estratégias para evitar travamentos durante a coleta;
+- Avisos relacionados à limpeza de memória;
+- Melhorias no fluxo de aquisição;
+- Tratamento das condições de execução do sistema.
+
+O objetivo dessas melhorias é aumentar a estabilidade da coleta e a confiabilidade do processo experimental.
+
+---
+
+# Arquitetura Conceitual
+
+```text
+                    ┌──────────────────────┐
+                    │    Rede Elétrica     │
+                    └──────────┬───────────┘
+                               │
+                               ▼
+                    ┌──────────────────────┐
+                    │      Sensores        │
+                    │     PZEM-004T        │
+                    └──────────┬───────────┘
+                               │
+                               ▼
+                    ┌──────────────────────┐
+                    │ Circuito Condicionador│
+                    └──────────┬───────────┘
+                               │
+                               ▼
+                    ┌──────────────────────┐
+                    │        ESP32          │
+                    │    Data Acquisition   │
+                    └──────────┬───────────┘
+                               │
+                               ▼
+                    ┌──────────────────────┐
+                    │    DSP Processing     │
+                    │   MAF / Fourier       │
+                    └──────────┬───────────┘
+                               │
+                               ▼
+                    ┌──────────────────────┐
+                    │ Harmonic Analysis     │
+                    │       DHT / QEE       │
+                    └──────────┬───────────┘
+                               │
+                               ▼
+                    ┌──────────────────────┐
+                    │ Data / Visualization  │
+                    └──────────────────────┘
+```
+
+---
+
+# Aplicações
+
+O projeto possui potencial para aplicações experimentais em:
+
+### Monitoramento Residencial
+
+Avaliação de características da rede elétrica em instalações residenciais.
+
+### Qualidade de Energia
+
+Análise de distorções e conteúdo harmônico.
+
+### Smart Metering
+
+Desenvolvimento de medidores inteligentes com processamento local.
+
+### Edge Computing
+
+Processamento das informações diretamente no microcontrolador.
+
+### Pesquisa em QEE
+
+Utilização como plataforma experimental para estudos de qualidade de energia.
+
+---
+
+# O que este projeto demonstra
+
+- Sistemas embarcados;
+- ESP32;
+- IoT;
+- Smart Metering;
+- Aquisição de sinais;
+- Circuitos condicionadores;
+- Processamento Digital de Sinais;
+- Transformada de Fourier;
+- Média Móvel;
+- Análise Harmônica;
+- Distorção Harmônica Total;
+- Qualidade de Energia Elétrica;
+- Análise de sinais elétricos;
+- Programação embarcada;
+- Integração hardware + software;
+- Pesquisa aplicada em engenharia elétrica.
+
+---
+
+# Limitações
+
+- O sistema atual possui caráter experimental e de pesquisa;
+- A arquitetura de medição depende das características dos sensores e do circuito condicionador;
+- A precisão final depende das condições de aquisição e calibração;
+- A implementação atual representa uma plataforma de pesquisa e não um instrumento de medição certificado;
+- A aplicação de critérios normativos completos exige uma metodologia de aquisição e validação compatível com os requisitos específicos da norma considerada.
+
+---
+
+# Considerações para Projetos Futuros
+
+Uma das linhas de evolução previstas é a utilização de metodologias de medição e coleta alinhadas a requisitos de qualidade de energia e normas técnicas.
+
+Entre as possibilidades:
+
+- Aplicação do **PRODIST Módulo 5**;
+- Padronização da coleta de dados;
+- Adequação aos critérios do **PRODIST Módulo 8**;
+- Avaliação de requisitos das normas IEC aplicáveis;
+- Melhorias no sistema de calibração;
+- Maior precisão da aquisição;
+- Ampliação da análise harmônica;
+- Monitoramento contínuo;
+- Armazenamento estruturado dos dados;
+- Processamento de sinais em edge;
+- Expansão da plataforma para estudos mais abrangentes de QEE.
+
+---
+
+# Roadmap de Pesquisa
+
+```text
+Atual
+│
+├── ESP32
+├── PZEM-004T
+├── Circuito Condicionador
+├── Aquisição
+├── DSP
+├── Fourier
+└── DHT
+     │
+     ▼
+Próxima evolução
+│
+├── Padronização da aquisição
+├── Calibração
+├── Maior precisão
+├── Normas IEC
+├── PRODIST Módulo 5
+├── PRODIST Módulo 8
+└── Monitoramento contínuo
+```
+
+---
+
+# Status Final
+
+🔵 **Pesquisa / P&D — Projeto experimental de pesquisa aplicada**
+
+O projeto encontra-se estruturado como uma plataforma de **Pesquisa e Desenvolvimento em Qualidade de Energia Elétrica**, com foco em:
+
+- ✅ Smart Meter baseado em ESP32;
+- ✅ Sensores PZEM;
+- ✅ Circuito condicionador;
+- ✅ Aquisição de sinais;
+- ✅ Processamento Digital de Sinais;
+- ✅ Média Móvel;
+- ✅ Transformada de Fourier;
+- ✅ Análise de conteúdo harmônico;
+- ✅ Distorção Harmônica Total;
+- ✅ Desenvolvimento de código embarcado;
+- ✅ Testes com Arduino;
+- ✅ Análises com PSIM;
+- ✅ Visualização e coleta de dados;
+- ✅ Base para evolução metodológica e normativa.
+
+O projeto permanece como uma base experimental para **pesquisa aplicada em QEE, smart metering, processamento de sinais e sistemas embarcados**, com evolução planejada para metodologias de coleta e análise alinhadas a requisitos normativos.
+
+---
+
+# Autor
+
+**Yuri Fernando Dubbern**
+
+Pesquisador · Engenharia Elétrica · Qualidade de Energia · Smart Metering · IoT · Processamento Digital de Sinais
+
+[LinkedIn](https://www.linkedin.com/in/yuridubbern) · [GitHub](https://github.com/Yuri-Fernando) · [Lattes](http://lattes.cnpq.br/7151392692642166) · [Linktree](https://linktr.ee/yuri.f.dubbern)
