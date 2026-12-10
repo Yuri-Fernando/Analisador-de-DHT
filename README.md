@@ -22,24 +22,19 @@ O sistema foi desenvolvido para realizar a aquisição de grandezas elétricas e
 
 O fluxo conceitual é:
 
-```text
-Rede Elétrica
-      ↓
-Sensores / Medição
-      ↓
-Circuito Condicionador
-      ↓
-ESP32
-      ↓
-Aquisição de Sinais
-      ↓
-Processamento Digital de Sinais
-      ↓
-Fourier / MAF / Análise Harmônica
-      ↓
-DHT / Indicadores de QEE
-      ↓
-Armazenamento / Visualização
+```mermaid
+flowchart TB
+    subgraph hw["Hardware"]
+        h1["Rede elétrica"] --> h2["Sensores / Medição"] --> h3["Circuito condicionador"] --> h4["ESP32"]
+    end
+    subgraph dsp["Processamento"]
+        p1["Aquisição de sinais"] --> p2["Processamento digital de sinais"] --> p3["Fourier / MAF / Análise harmônica"]
+    end
+    subgraph res["Resultados"]
+        r1["DHT / Indicadores de QEE"] --> r2["Armazenamento / Visualização"]
+    end
+    h4 --> p1
+    p3 --> r1
 ```
 
 O projeto utiliza uma abordagem experimental para avaliar a qualidade dos sinais adquiridos e desenvolver uma solução de monitoramento aplicável a instalações residenciais.
@@ -67,18 +62,10 @@ Este projeto faz parte de uma linha de **pesquisa aplicada em Qualidade de Energ
 
 A pesquisa concentra-se especialmente em:
 
-```text
-Aquisição
-   ↓
-Condicionamento
-   ↓
-Processamento
-   ↓
-Extração de Características
-   ↓
-Análise Harmônica
-   ↓
-Indicadores de QEE
+```mermaid
+flowchart LR
+    a["Aquisição"] --> c["Condicionamento"] --> p["Processamento"] --> e["Extração de características"]
+    e --> h["Análise harmônica"] --> q["Indicadores de QEE"]
 ```
 
 A arquitetura atual representa uma base experimental que pode ser expandida para metodologias de medição e análise mais completas.
@@ -87,44 +74,14 @@ A arquitetura atual representa uma base experimental que pode ser expandida para
 
 ## 🏗️ Arquitetura Conceitual
 
-```text
-                    ┌──────────────────────┐
-                    │    Rede Elétrica     │
-                    └──────────┬───────────┘
-                               │
-                               ▼
-                    ┌──────────────────────┐
-                    │      Sensores        │
-                    │     PZEM-004T        │
-                    └──────────┬───────────┘
-                               │
-                               ▼
-                    ┌──────────────────────┐
-                    │ Circuito Condicionador│
-                    └──────────┬───────────┘
-                               │
-                               ▼
-                    ┌──────────────────────┐
-                    │        ESP32          │
-                    │    Data Acquisition   │
-                    └──────────┬───────────┘
-                               │
-                               ▼
-                    ┌──────────────────────┐
-                    │    DSP Processing     │
-                    │   MAF / Fourier       │
-                    └──────────┬───────────┘
-                               │
-                               ▼
-                    ┌──────────────────────┐
-                    │ Harmonic Analysis     │
-                    │       DHT / QEE       │
-                    └──────────┬───────────┘
-                               │
-                               ▼
-                    ┌──────────────────────┐
-                    │ Data / Visualization  │
-                    └──────────────────────┘
+```mermaid
+flowchart TB
+    rede["Rede Elétrica"] --> sen["Sensores<br/>PZEM-004T"]
+    sen --> cc["Circuito Condicionador"]
+    cc --> esp["ESP32<br/>Data Acquisition"]
+    esp --> dsp["DSP Processing<br/>MAF / Fourier"]
+    dsp --> ha["Harmonic Analysis<br/>DHT / QEE"]
+    ha --> vis["Data / Visualization"]
 ```
 
 ---
@@ -135,16 +92,9 @@ O circuito foi desenvolvido considerando a necessidade de adequar os sinais prov
 
 Foi utilizado um **circuito condicionador de sinais** como etapa intermediária entre a rede e o sistema de aquisição.
 
-```text
-Rede Elétrica
-      ↓
-Sensor
-      ↓
-Circuito Condicionador
-      ↓
-ADC / Aquisição
-      ↓
-ESP32
+```mermaid
+flowchart LR
+    r["Rede elétrica"] --> s["Sensor"] --> c["Circuito condicionador"] --> a["ADC / Aquisição"] --> e["ESP32"]
 ```
 
 Essa etapa é importante para preparar os sinais para processamento e análise digital.
@@ -180,20 +130,10 @@ O projeto utiliza técnicas de DSP para processamento dos sinais adquiridos.
 
 Fluxo:
 
-```text
-Sinal Adquirido
-      ↓
-Pré-processamento
-      ↓
-MAF / Filtragem
-      ↓
-Transformada de Fourier
-      ↓
-Espectro
-      ↓
-Componentes Harmônicas
-      ↓
-DHT
+```mermaid
+flowchart LR
+    s["Sinal adquirido"] --> p["Pré-processamento"] --> m["MAF / Filtragem"] --> f["Transformada de Fourier"]
+    f --> e["Espectro"] --> h["Componentes harmônicas"] --> d["DHT"]
 ```
 
 ---
@@ -220,16 +160,9 @@ A DHT é um dos principais indicadores analisados pelo projeto.
 
 O objetivo é utilizar o conteúdo espectral obtido pela aquisição para avaliar a distorção presente no sinal elétrico.
 
-```text
-Sinal da Rede
-      ↓
-Aquisição
-      ↓
-FFT
-      ↓
-Harmônicas
-      ↓
-THD / DHT
+```mermaid
+flowchart LR
+    s["Sinal da rede"] --> a["Aquisição"] --> f["FFT"] --> h["Harmônicas"] --> t["THD / DHT"]
 ```
 
 A DHT é utilizada como indicador dentro da análise experimental de Qualidade de Energia Elétrica.
@@ -297,13 +230,13 @@ O objetivo dessas melhorias é aumentar a estabilidade da coleta e a confiabilid
 
 Capturas e fotos versionadas no repositório (legendas a partir do nome do arquivo):
 
-<p align="center"><a href="Circuito%20F%C3%ADsico.jpeg"><img src="Circuito%20F%C3%ADsico.jpeg" width="560" alt="Circuito físico"></a><br><sub>Circuito físico</sub></p>
-<p align="center"><a href="circuito%202.PNG"><img src="circuito%202.PNG" width="560" alt="Circuito (captura 2)"></a><br><sub>Circuito (captura 2)</sub></p>
-<p align="center"><a href="Monitor%20Serial.PNG"><img src="Monitor%20Serial.PNG" width="560" alt="Saída no Monitor Serial"></a><br><sub>Saída no Monitor Serial</sub></p>
-<p align="center"><a href="THD.PNG"><img src="THD.PNG" width="560" alt="Cálculo de THD/DHT"></a><br><sub>Cálculo de THD/DHT</sub></p>
-<p align="center"><a href="THD%20com%20tens%C3%A3o%20aplicada.PNG"><img src="THD%20com%20tens%C3%A3o%20aplicada.PNG" width="560" alt="THD com tensão aplicada"></a><br><sub>THD com tensão aplicada</sub></p>
-<p align="center"><a href="thd%20sem%20tens%C3%A3o%20aplicada.PNG"><img src="thd%20sem%20tens%C3%A3o%20aplicada.PNG" width="560" alt="THD sem tensão aplicada"></a><br><sub>THD sem tensão aplicada</sub></p>
-<p align="center"><a href="THD%20com%20tomada%20reconectada.PNG"><img src="THD%20com%20tomada%20reconectada.PNG" width="560" alt="THD com tomada reconectada"></a><br><sub>THD com tomada reconectada</sub></p>
+<p align="center"><a href="Circuito%20F%C3%ADsico.jpeg"><img src="Circuito%20F%C3%ADsico.jpeg" width="100%" alt="Circuito físico"></a><br><sub>Circuito físico</sub></p>
+<p align="center"><a href="circuito%202.PNG"><img src="circuito%202.PNG" width="100%" alt="Circuito (captura 2)"></a><br><sub>Circuito (captura 2)</sub></p>
+<p align="center"><a href="Monitor%20Serial.PNG"><img src="Monitor%20Serial.PNG" width="100%" alt="Saída no Monitor Serial"></a><br><sub>Saída no Monitor Serial</sub></p>
+<p align="center"><a href="THD.PNG"><img src="THD.PNG" width="100%" alt="Cálculo de THD/DHT"></a><br><sub>Cálculo de THD/DHT</sub></p>
+<p align="center"><a href="THD%20com%20tens%C3%A3o%20aplicada.PNG"><img src="THD%20com%20tens%C3%A3o%20aplicada.PNG" width="100%" alt="THD com tensão aplicada"></a><br><sub>THD com tensão aplicada</sub></p>
+<p align="center"><a href="thd%20sem%20tens%C3%A3o%20aplicada.PNG"><img src="thd%20sem%20tens%C3%A3o%20aplicada.PNG" width="100%" alt="THD sem tensão aplicada"></a><br><sub>THD sem tensão aplicada</sub></p>
+<p align="center"><a href="THD%20com%20tomada%20reconectada.PNG"><img src="THD%20com%20tomada%20reconectada.PNG" width="100%" alt="THD com tomada reconectada"></a><br><sub>THD com tomada reconectada</sub></p>
 
 ---
 
@@ -356,27 +289,27 @@ Utilização como plataforma experimental para estudos de qualidade de energia.
 
 ## 🗺️ Roadmap de Pesquisa
 
-```text
-Atual
-│
-├── ESP32
-├── PZEM-004T
-├── Circuito Condicionador
-├── Aquisição
-├── DSP
-├── Fourier
-└── DHT
-     │
-     ▼
-Próxima evolução
-│
-├── Padronização da aquisição
-├── Calibração
-├── Maior precisão
-├── Normas IEC
-├── PRODIST Módulo 5
-├── PRODIST Módulo 8
-└── Monitoramento contínuo
+```mermaid
+flowchart LR
+    subgraph atual["Atual"]
+        a1["ESP32"]
+        a2["PZEM-004T"]
+        a3["Circuito Condicionador"]
+        a4["Aquisição"]
+        a5["DSP"]
+        a6["Fourier"]
+        a7["DHT"]
+    end
+    subgraph prox["Próxima evolução"]
+        n1["Padronização da aquisição"]
+        n2["Calibração"]
+        n3["Maior precisão"]
+        n4["Normas IEC"]
+        n5["PRODIST Módulo 5"]
+        n6["PRODIST Módulo 8"]
+        n7["Monitoramento contínuo"]
+    end
+    atual --> prox
 ```
 
 ---
@@ -422,10 +355,12 @@ Analisador-de-DHT/
 ├── dht real.ino                   # cálculo de DHT sobre sinal real
 ├── DHT_SEM_REDE_1_2.ino           # DHT sobre sinal de teste (sem rede)
 ├── THD.ino                        # cálculo de THD por harmônicas
-├── fft01.ino · fft02.ino · fft03.ino · fft_creations.ino · Quick_FFT.ino · easyfft.ino   # experimentos de FFT
+├── fft01.ino · fft02.ino · fft03.ino         # experimentos de FFT
+├── fft_creations.ino · Quick_FFT.ino · easyfft.ino   # experimentos de FFT
 ├── teste 1.ino · teste 2.ino      # testes de aquisição
 ├── MAF_RMS*.txt                   # filtro de média móvel (MAF) e RMS
-├── dft.txt · calculo da dft.txt · 1.txt · 2.txt · Código Base.txt   # rascunhos de DFT/DSP em C
+├── dft.txt · calculo da dft.txt · 1.txt · 2.txt   # rascunhos de DFT/DSP em C
+├── Código Base.txt                # rascunho de DFT/DSP em C
 ├── Codigo Psim com MAF.txt · codigo c.txt   # bloco C para simulação no PSIM
 ├── *.PNG · Circuito Físico.jpeg   # capturas de THD, Monitor Serial e circuito
 └── README.md
