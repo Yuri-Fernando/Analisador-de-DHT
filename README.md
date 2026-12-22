@@ -375,7 +375,7 @@ Analisador-de-DHT/
 └── LICENSE · README.md
 ```
 
-Não versionado: binários compilados do Arduino, arquivos de simulação do PSIM (`.psimsch`) e medições brutas do osciloscópio.
+Não há `.gitignore`: todo o material do projeto (sketches, rascunhos em C e capturas) está versionado; não há credenciais nem dados pessoais.
 
 ---
 
