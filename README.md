@@ -25,16 +25,19 @@ O fluxo conceitual é:
 ```mermaid
 flowchart TB
     subgraph hw["Hardware"]
+        direction LR
         h1["Rede elétrica"] --> h2["Sensores / Medição"] --> h3["Circuito condicionador"] --> h4["ESP32"]
     end
     subgraph dsp["Processamento"]
+        direction LR
         p1["Aquisição de sinais"] --> p2["Processamento digital de sinais"] --> p3["Fourier / MAF / Análise harmônica"]
     end
     subgraph res["Resultados"]
+        direction LR
         r1["DHT / Indicadores de QEE"] --> r2["Armazenamento / Visualização"]
     end
-    h4 --> p1
-    p3 --> r1
+    hw --> dsp
+    dsp --> res
 ```
 
 O projeto utiliza uma abordagem experimental para avaliar a qualidade dos sinais adquiridos e desenvolver uma solução de monitoramento aplicável a instalações residenciais.
@@ -76,12 +79,17 @@ A arquitetura atual representa uma base experimental que pode ser expandida para
 
 ```mermaid
 flowchart TB
-    rede["Rede Elétrica"] --> sen["Sensores<br/>PZEM-004T"]
-    sen --> cc["Circuito Condicionador"]
-    cc --> esp["ESP32<br/>Data Acquisition"]
-    esp --> dsp["DSP Processing<br/>MAF / Fourier"]
-    dsp --> ha["Harmonic Analysis<br/>DHT / QEE"]
-    ha --> vis["Data / Visualization"]
+    subgraph R1[" "]
+        direction LR
+        rede["Rede Elétrica"] --> sen["Sensores<br/>PZEM-004T"] --> cc["Circuito Condicionador"] --> esp["ESP32<br/>Data Acquisition"]
+    end
+    subgraph R2[" "]
+        direction LR
+        dsp["DSP Processing<br/>MAF / Fourier"] --> ha["Harmonic Analysis<br/>DHT / QEE"] --> vis["Data / Visualization"]
+    end
+    R1 --> R2
+    style R1 fill:none,stroke:none
+    style R2 fill:none,stroke:none
 ```
 
 ---
@@ -351,20 +359,23 @@ O arquivo `Codigo Psim com MAF.txt` / `codigo c.txt` contém o código do bloco 
 
 ```text
 Analisador-de-DHT/
-├── codigo completo.ino / .txt     # código final de aquisição + FFT (arduinoFFT)
-├── dht real.ino                   # cálculo de DHT sobre sinal real
-├── DHT_SEM_REDE_1_2.ino           # DHT sobre sinal de teste (sem rede)
-├── THD.ino                        # cálculo de THD por harmônicas
-├── fft01.ino · fft02.ino · fft03.ino         # experimentos de FFT
-├── fft_creations.ino · Quick_FFT.ino · easyfft.ino   # experimentos de FFT
-├── teste 1.ino · teste 2.ino      # testes de aquisição
-├── MAF_RMS*.txt                   # filtro de média móvel (MAF) e RMS
-├── dft.txt · calculo da dft.txt · 1.txt · 2.txt   # rascunhos de DFT/DSP em C
-├── Código Base.txt                # rascunho de DFT/DSP em C
-├── Codigo Psim com MAF.txt · codigo c.txt   # bloco C para simulação no PSIM
-├── *.PNG · Circuito Físico.jpeg   # capturas de THD, Monitor Serial e circuito
-└── README.md
+├── codigo completo.ino / .txt       # código final de aquisição + FFT (arduinoFFT)
+├── dht real.ino                     # cálculo de DHT sobre sinal real
+├── DHT_SEM_REDE_1_2.ino             # DHT sobre sinal de teste (sem rede)
+├── THD.ino                          # cálculo de THD por harmônicas
+├── fft01–03.ino · fft_creations.ino # experimentos de FFT
+├── Quick_FFT.ino · easyfft.ino      # experimentos de FFT (bibliotecas)
+├── teste 1.ino · teste 2.ino        # testes de aquisição
+├── MAF_RMS*.txt                     # filtro de média móvel (MAF) e RMS
+├── dft.txt · calculo da dft.txt     # rascunhos de DFT/DSP em C
+├── 1.txt · 2.txt · Código Base.txt  # rascunhos de DFT/DSP em C
+├── Codigo Psim com MAF.txt          # bloco C para simulação no PSIM
+├── codigo c.txt                     # bloco C para simulação no PSIM
+├── *.PNG · Circuito Físico.jpeg     # capturas de THD, Monitor Serial e circuito
+└── LICENSE · README.md
 ```
+
+Não versionado: binários compilados do Arduino, arquivos de simulação do PSIM (`.psimsch`) e medições brutas do osciloscópio.
 
 ---
 
