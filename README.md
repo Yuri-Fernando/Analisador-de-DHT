@@ -139,9 +139,18 @@ O projeto utiliza técnicas de DSP para processamento dos sinais adquiridos.
 Fluxo:
 
 ```mermaid
-flowchart LR
-    s["Sinal adquirido"] --> p["Pré-processamento"] --> m["MAF / Filtragem"] --> f["Transformada de Fourier"]
-    f --> e["Espectro"] --> h["Componentes harmônicas"] --> d["DHT"]
+flowchart TB
+    subgraph R1[" "]
+        direction LR
+        s["Sinal adquirido"] --> p["Pré-processamento"] --> m["MAF / Filtragem"] --> f["Transformada de Fourier"]
+    end
+    subgraph R2[" "]
+        direction LR
+        e["Espectro"] --> h["Componentes harmônicas"] --> d["DHT"]
+    end
+    R1 --> R2
+    style R1 fill:none,stroke:none
+    style R2 fill:none,stroke:none
 ```
 
 ---
@@ -298,24 +307,14 @@ Utilização como plataforma experimental para estudos de qualidade de energia.
 ## 🗺️ Roadmap de Pesquisa
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph atual["Atual"]
-        a1["ESP32"]
-        a2["PZEM-004T"]
-        a3["Circuito Condicionador"]
-        a4["Aquisição"]
-        a5["DSP"]
-        a6["Fourier"]
-        a7["DHT"]
+        direction LR
+        a1["ESP32 +<br/>PZEM-004T"] --- a3["Circuito<br/>condicionador"] --- a4["Aquisição"] --- a5["DSP e Fourier"] --- a7["DHT"]
     end
     subgraph prox["Próxima evolução"]
-        n1["Padronização da aquisição"]
-        n2["Calibração"]
-        n3["Maior precisão"]
-        n4["Normas IEC"]
-        n5["PRODIST Módulo 5"]
-        n6["PRODIST Módulo 8"]
-        n7["Monitoramento contínuo"]
+        direction LR
+        n1["Aquisição padronizada<br/>e calibração"] --- n3["Maior precisão"] --- n4["Normas IEC e<br/>PRODIST Módulos 5 e 8"] --- n7["Monitoramento<br/>contínuo"]
     end
     atual --> prox
 ```
@@ -359,19 +358,19 @@ O arquivo `Codigo Psim com MAF.txt` / `codigo c.txt` contém o código do bloco 
 
 ```text
 Analisador-de-DHT/
-├── codigo completo.ino / .txt       # código final de aquisição + FFT (arduinoFFT)
-├── dht real.ino                     # cálculo de DHT sobre sinal real
-├── DHT_SEM_REDE_1_2.ino             # DHT sobre sinal de teste (sem rede)
-├── THD.ino                          # cálculo de THD por harmônicas
-├── fft01–03.ino · fft_creations.ino # experimentos de FFT
-├── Quick_FFT.ino · easyfft.ino      # experimentos de FFT (bibliotecas)
-├── teste 1.ino · teste 2.ino        # testes de aquisição
-├── MAF_RMS*.txt                     # filtro de média móvel (MAF) e RMS
-├── dft.txt · calculo da dft.txt     # rascunhos de DFT/DSP em C
-├── 1.txt · 2.txt · Código Base.txt  # rascunhos de DFT/DSP em C
-├── Codigo Psim com MAF.txt          # bloco C para simulação no PSIM
-├── codigo c.txt                     # bloco C para simulação no PSIM
-├── *.PNG · Circuito Físico.jpeg     # capturas de THD, Monitor Serial e circuito
+├── codigo completo.ino / .txt        # código final de aquisição + FFT (arduinoFFT)
+├── dht real.ino                      # cálculo de DHT sobre sinal real
+├── DHT_SEM_REDE_1_2.ino              # DHT sobre sinal de teste (sem rede)
+├── THD.ino                           # cálculo de THD por harmônicas
+├── fft01–03.ino · fft_creations.ino  # experimentos de FFT
+├── Quick_FFT.ino · easyfft.ino       # experimentos de FFT (bibliotecas)
+├── teste 1.ino · teste 2.ino         # testes de aquisição
+├── MAF_RMS*.txt                      # filtro de média móvel (MAF) e RMS
+├── dft.txt · calculo da dft.txt      # rascunhos de DFT/DSP em C
+├── 1.txt · 2.txt · Código Base.txt   # rascunhos de DFT/DSP em C
+├── Codigo Psim com MAF.txt           # bloco C para simulação no PSIM
+├── codigo c.txt                      # bloco C para simulação no PSIM
+├── *.PNG · Circuito Físico.jpeg      # capturas de THD, Monitor Serial e circuito
 └── LICENSE · README.md
 ```
 
